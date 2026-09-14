@@ -66,6 +66,44 @@
 
   a { color: var(--navy); }
 
+
+  /* ---------- MEMBERS BULLETIN BOARD (top of page) ---------- */
+  .board-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    max-width: 936px;
+    margin: 16px auto 0;
+    padding: 12px 24px;
+    background: var(--yellow);
+    color: var(--navy);
+    text-decoration: none;
+    border: 3px solid var(--navy);
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 3px var(--yellow), inset 0 0 0 5px var(--navy), 0 5px 0 var(--navy);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .board-link:hover { transform: translateY(2px); box-shadow: inset 0 0 0 3px var(--yellow), inset 0 0 0 5px var(--navy), 0 3px 0 var(--navy); }
+  .board-link:active { transform: translateY(5px); box-shadow: inset 0 0 0 3px var(--yellow), inset 0 0 0 5px var(--navy), 0 0 0 var(--navy); }
+  .board-link .bl-text { text-align: center; line-height: 1.15; }
+  .board-link .bl-text b {
+    display: block;
+    font-family: var(--head);
+    font-size: clamp(19px, 2.6vw, 26px);
+    font-weight: bold;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .board-link svg { width: 74px; height: 52px; flex: none; }
+  .board-link svg * { fill: none; stroke: var(--navy); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .board-link svg .pinhead { fill: var(--navy); }
+  .board-link .bl-right { transform: scaleX(-1); }
+  .wrap-top { padding: 0 22px; }
+  @media (max-width: 600px) {
+    .board-link { gap: 10px; padding: 10px 12px; margin-top: 12px; }
+    .board-link svg { width: 44px; height: 32px; }
+  
   /* ---------- HERO ---------- */
   .hero {
     position: relative;
@@ -279,6 +317,28 @@
 <body>
   <div class="page-bg"></div>
   <div class="page-veil"></div>
+
+  <!-- MEMBERS BULLETIN BOARD -->
+  <div class="wrap-top">
+    <a class="board-link" href="https://members.thefuquaybusinesscoalition.com/">
+      <svg class="bl-left" viewBox="0 0 74 52" aria-hidden="true">
+        <!-- a pinned index card and a tilted sticky note, drawn in one line -->
+        <rect x="3" y="10" width="44" height="32" rx="2"/>
+        <line x1="9" y1="19" x2="41" y2="19"/><line x1="9" y1="26" x2="41" y2="26"/><line x1="9" y1="33" x2="30" y2="33"/>
+        <circle class="pinhead" cx="25" cy="10" r="3.2"/>
+        <g transform="rotate(8 58 30)"><rect x="47" y="18" width="24" height="24"/><line x1="52" y1="26" x2="66" y2="26"/><line x1="52" y1="32" x2="62" y2="32"/></g>
+        <circle class="pinhead" cx="59" cy="17" r="2.6"/>
+      </svg>
+      <span class="bl-text"><b>Members Bulletin Board</b></span>
+      <svg class="bl-right" viewBox="0 0 74 52" aria-hidden="true">
+        <rect x="3" y="10" width="44" height="32" rx="2"/>
+        <line x1="9" y1="19" x2="41" y2="19"/><line x1="9" y1="26" x2="41" y2="26"/><line x1="9" y1="33" x2="30" y2="33"/>
+        <circle class="pinhead" cx="25" cy="10" r="3.2"/>
+        <g transform="rotate(8 58 30)"><rect x="47" y="18" width="24" height="24"/><line x1="52" y1="26" x2="66" y2="26"/><line x1="52" y1="32" x2="62" y2="32"/></g>
+        <circle class="pinhead" cx="59" cy="17" r="2.6"/>
+      </svg>
+    </a>
+  </div>
 
   <!-- HERO -->
   <header class="hero">
